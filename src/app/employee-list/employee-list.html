@@ -1,1 +1,40 @@
-<p>employee-list works!</p>
+<div class="search-dropdown">
+<div class="Search-bar">
+  <p>Search : </p>
+  <input type="text" [(ngModel)]="searchText">
+</div>
+
+<select class="dropdown" [(ngModel)]="selectedDept">
+  <option value="">All</option>
+  <option value="HR">HR</option>
+  <option value="QA">QA</option>
+  <option value="Engineering">Engineering</option>
+  <option value="Design">Design</option>
+</select>
+
+</div>
+
+<div class="employee-list">
+  <div class="employee-card" *ngFor="let emp of filteredEmployees">
+  <div class="card-header">
+
+
+    <div class="employee-info">
+      <h3>{{ emp.Name }}</h3>
+      <p>{{ emp.Designation }}</p>
+    </div>
+
+    <div [ngClass]="emp.Status === 'Active' ? 'active':'inactive' ">
+        {{emp.Status}}
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="employee-details">
+    <p><strong>ID:</strong> {{ emp.ID }}</p>
+    <p><strong>Department:</strong> {{ emp.Department }}</p>
+    <p><strong>Email:</strong> {{ emp.email }}</p>
+  </div>
+</div>
+</div>

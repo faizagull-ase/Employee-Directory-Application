@@ -1,0 +1,20 @@
+.title-bar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background-color: bisque;
+    color: black;
+    height: 50px;
+    width: auto;
+    margin-top: 20px;
+}
+.title-bar p {
+    font-weight: bolder;
+    font-size:larger;
+    color: rgb(2, 2, 104);
+}
+.title-bar img {
+    height: 120px;
+    width: 120px;
+}

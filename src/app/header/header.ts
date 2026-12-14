@@ -6,4 +6,7 @@ import { Component } from '@angular/core';
   styleUrl: './header.css',
   templateUrl: './header.html',
 })
-export class Header {}
+export class Header {
+  title:string="Employee Directory System";
+  logo:string='images/logo.png'
+}
