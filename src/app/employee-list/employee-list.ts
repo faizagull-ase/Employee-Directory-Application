@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { EMPLOYEES } from '../data/employee-data';
 import { NgFor, NgIf} from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,13 +13,21 @@ import { EmployeeForm } from '../employee-form/employee-form';
   styleUrl: './employee-list.css',
   templateUrl: './employee-list.html',
 })
-export class EmployeeList {
+export class EmployeeList implements AfterViewInit {
+  @ViewChild('searchBox') searchBox!: ElementRef<HTMLInputElement>
+  @ViewChild(EmployeeListItem) firstCard?: EmployeeListItem
   searchText = ""
   selectedDept = ""
   selectedStatus = ""
   employees: Employee[] = [...EMPLOYEES]
   filteredEmployee: Employee[] = [...this.employees]
 
+  ngAfterViewInit() {
+    this.searchBox.nativeElement.focus()
+  }
+  highlightFirst() {
+    this.firstCard?.highlight()
+  }
   filteredEmployees() {
     this.filteredEmployee = this.employees.filter(e =>
       e.Name.toLowerCase().includes(this.searchText.toLowerCase()) &&

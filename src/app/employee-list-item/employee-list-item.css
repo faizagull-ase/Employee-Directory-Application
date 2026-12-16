@@ -60,3 +60,9 @@
   justify-content: center;
   text-align: center;
 }
+h3{
+    color: #991b1b;
+}
+.employee-card.highlighted{
+  outline: 4px solid orange;
+}
