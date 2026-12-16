@@ -11,14 +11,12 @@
   <option value="Engineering">Engineering</option>
   <option value="Design">Design</option>
 </select>
-
 </div>
 
 <div class="employee-list">
-  <div class="employee-card" *ngFor="let emp of filteredEmployees">
+  <p *ngIf="filteredEmployees().length === 0">No employees found</p>
+  <div class="employee-card" *ngFor="let emp of filteredEmployees(); let i = index">
   <div class="card-header">
-
-
     <div class="employee-info">
       <h3>{{ emp.Name }}</h3>
       <p>{{ emp.Designation }}</p>
@@ -27,6 +25,7 @@
     <div [ngClass]="emp.Status === 'Active' ? 'active':'inactive' ">
         {{emp.Status}}
     </div>
+
   </div>
 
   <hr>
@@ -36,5 +35,9 @@
     <p><strong>Department:</strong> {{ emp.Department }}</p>
     <p><strong>Email:</strong> {{ emp.email }}</p>
   </div>
+  <button class="delete-button" (click)="removeEmployee(emp)">
+  Delete
+</button>
 </div>
+
 </div>
