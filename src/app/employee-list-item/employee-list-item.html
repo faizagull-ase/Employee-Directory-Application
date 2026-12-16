@@ -1,0 +1,22 @@
+
+  <div class="employee-card">
+  <div class="card-header">
+    <div class="employee-info">
+      <h3>{{ employee.Name }}</h3>
+      <p>{{ employee.Designation }}</p>
+    </div>
+
+    <div [ngClass]="employee.Status === 'Active' ? 'active':'inactive' ">
+        {{employee.Status}}
+    </div>
+
+  </div>
+
+  <hr>
+
+  <div class="employee-details">
+    <p><strong>ID:</strong> {{ employee.ID }}</p>
+    <p><strong>Department:</strong> {{ employee.Department }}</p>
+    <p><strong>Email:</strong> {{ employee.email }}</p>
+  </div>
+</div>

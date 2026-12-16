@@ -1,0 +1,42 @@
+.employee-card {
+  background: rgb(187, 195, 177);
+  border-radius: 15px;
+  padding: 25px;
+  width:150px;
+  align-items: center;
+  justify-content: center;
+  font-size: larger;
+}
+.employee-info h3 {
+  margin: 0 0 5px;
+}
+
+.employee-info p {
+  margin: 10px;
+  color: #021c41;
+}
+
+.active, .inactive {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 20px;
+  width: 65px;
+}
+.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.delete-button{
+  background-color: rgb(228, 51, 51);
+  padding: 25px;
+  border-radius: 10px;
+  width: 100px;
+  height: 50px;
+  cursor:pointer;
+  font-size: medium
+}

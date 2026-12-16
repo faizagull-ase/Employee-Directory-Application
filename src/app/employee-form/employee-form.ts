@@ -1,8 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { EMPLOYEES } from '../data/employee-data';
 import { Employee } from '../models/employee.model';
-
+import { Output } from '@angular/core';
 @Component({
   imports: [FormsModule],
   selector: 'app-employee-form',
@@ -10,7 +9,6 @@ import { Employee } from '../models/employee.model';
   templateUrl: './employee-form.html',
 })
 export class EmployeeForm {
-  employees = EMPLOYEES
   emp = {
     Name: "",
     email: "",
@@ -18,17 +16,18 @@ export class EmployeeForm {
     Designation: "",
     Status: "Active" as 'Active' | 'Inactive'
   }
+  @Output() saved = new EventEmitter<Employee>()
 
   addingEmployees() {
     var newEmployee: Employee = {
-      ID: this.employees.length + 1,
+      ID: 0,
       Name : this.emp.Name,
       email : this.emp.email,
       Department : this.emp.Department,
       Designation : this.emp.Designation,
       Status : this.emp.Status
     };
-    this.employees.push(newEmployee);
+    this.saved.emit(newEmployee);
     this.emp = { Name: "", email: "", Department: "", Designation: "", Status: "Active" };
   }
 }
