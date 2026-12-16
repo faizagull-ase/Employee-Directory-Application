@@ -9,11 +9,13 @@ import { NgClass} from '@angular/common';
   templateUrl: './employee-list-item.html',
 })
 export class EmployeeListItem {
-  @Input({required:true}) employee!:Employee 
+  @Input({required:true, alias:'empData'}) employee!:Employee
   @Output() deleted = new EventEmitter<number>()
-
+  @Output('StatusChange') toggled = new EventEmitter<number>()
   deleteEmployee(){  
      this.deleted.emit(this.employee.ID)
   }
- 
+ ToggleStatus(){
+    this.toggled.emit(this.employee.ID)
+ }
 }

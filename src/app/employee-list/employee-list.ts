@@ -35,4 +35,8 @@ export class EmployeeList {
     this.employees = this.employees.filter(e=>e.ID !== id);
     this.filteredEmployees();
   }
+  StatusChanging(id:number){
+    this.employees = this.employees.map(e => e.ID === id ? {...e, Status: e.Status === 'Active' ? 'Inactive' : 'Active'} : e)
+    this.filteredEmployees();
+  }
 }
