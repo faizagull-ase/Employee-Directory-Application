@@ -1,13 +1,13 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { EMPLOYEES } from '../data/employee-data';
-import { NgFor, NgClass, NgIf, NgStyle } from '@angular/common';
+import { NgFor, NgIf} from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Employee } from '../models/employee.model';
 import { EmployeeListItem } from '../employee-list-item/employee-list-item';
 import { EmployeeForm } from '../employee-form/employee-form';
 
 @Component({
-  imports: [NgFor, NgClass, NgIf, NgStyle, FormsModule, EmployeeListItem , EmployeeForm],
+  imports: [NgFor, NgIf, FormsModule, EmployeeListItem , EmployeeForm],
   changeDetection: ChangeDetectionStrategy.Default,
   selector: 'app-employee-list',
   styleUrl: './employee-list.css',
@@ -27,10 +27,12 @@ export class EmployeeList {
     );
   }
   addEmployee(emp: Employee) {
-    const nextId = this.employees.length
-      ? Math.max(...this.employees.map(e => e.ID)) + 1
-      : 1
+    const nextId = this.employees.length+1
     this.employees = [...this.employees, { ...emp, ID: nextId }];
+    this.filteredEmployees();
+  }
+  deleteEmployees(id:number){
+    this.employees = this.employees.filter(e=>e.ID !== id);
     this.filteredEmployees();
   }
 }

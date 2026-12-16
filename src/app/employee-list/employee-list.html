@@ -15,6 +15,6 @@
 
 <div class="employee-list">
    <p *ngIf="filteredEmployee.length === 0">No employees found</p>
-  <app-employee-list-item *ngFor="let emp of filteredEmployee" [employee]="emp"></app-employee-list-item>
+  <app-employee-list-item *ngFor="let emp of filteredEmployee" [employee]="emp" (deleted)="deleteEmployees($event)"></app-employee-list-item>
 </div>
 <app-employee-form (saved)="addEmployee($event)"></app-employee-form>
