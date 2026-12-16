@@ -1,0 +1,14 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 300px;
+  margin: 100px auto;
+}
+
+input, select, button {
+  padding: 6px;
+}
+button{
+    background-color: rgb(110, 110, 175);
+}

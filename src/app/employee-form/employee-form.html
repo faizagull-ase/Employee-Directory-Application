@@ -1,0 +1,16 @@
+<form (ngSubmit)="addingEmployees()">
+  <label for="name">Name</label>
+  <input type="text" id="name" name="name" [(ngModel)]="emp.Name">
+  <label for="email">Email</label>
+  <input type="email" id="email" name="email" [(ngModel)]="emp.email">
+  <label for="Department">Department</label>
+  <input type="text" id="Department" name="Department" [(ngModel)]="emp.Department">
+  <label for="Designation">Designation</label>
+  <input type="text" id="Designation" name="Designation" [(ngModel)]="emp.Designation">
+  <label for="Status">Status</label>
+  <select id="Status" name="Status" [(ngModel)]="emp.Status">
+    <option value="Active">Active</option>
+    <option value="Inactive">Inactive</option>
+  </select>
+  <button type="submit">Add Employee</button>
+</form>

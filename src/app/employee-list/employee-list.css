@@ -1,0 +1,75 @@
+.employee-list {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+  padding: 20px;
+}
+.search-dropdown{
+  display: flex;
+  flex-direction: row;
+  margin: 10px;
+}
+.dropdown{
+  margin-left: 10px;
+  height: 50px;
+}
+.employee-card {
+  background: rgb(187, 195, 177);
+  border-radius: 15px;
+  padding: 25px;
+  width:150px;
+  align-items: center;
+  justify-content: center;
+  font-size: larger;
+}
+.employee-info h3 {
+  margin: 0 0 5px;
+}
+
+.employee-info p {
+  margin: 10px;
+  color: #021c41;
+}
+
+.active, .inactive {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 20px;
+  width: 65px;
+}
+.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.Search-bar{
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+}
+.Search-bar p{
+  margin-right: 10px;
+  font-weight: bolder;
+  font-size: 20px;
+}
+.Search-bar input{
+  margin-top:10px;
+  height:25px;
+  width:200px
+}
+.employee-form{
+  margin-top: 20px;
+}
+.delete-button{
+  background-color: rgb(228, 51, 51);
+  padding: 25px 25px;
+  border-radius: 10px;
+  width: 60px;
+  height: 30px;
+  cursor:pointer;
+  font-size: medium
+}
