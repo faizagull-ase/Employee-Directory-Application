@@ -46,6 +46,13 @@ export class EmployeeList implements AfterViewInit{
     this.employees = this.employees.filter(e=>e.ID !== id);
     this.filteredEmployees();
   }
+  onSelect(emp: Employee, value: boolean) {
+    this.employees.forEach(e => e.selected = false)
+    emp.selected = value
+  }
+  get selectedName() {
+    return this.employees.find(e => e.selected)?.Name
+  }
   StatusChanging(id:number){
     this.employees = this.employees.map(e => e.ID === id ? {...e, Status: e.Status === 'Active' ? 'Inactive' : 'Active'} : e)
     this.filteredEmployees();

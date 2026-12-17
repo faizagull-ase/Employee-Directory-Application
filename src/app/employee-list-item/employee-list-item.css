@@ -66,3 +66,9 @@ h3{
 .employee-card.highlighted{
   outline: 4px solid orange;
 }
+.employee-card {
+  cursor: pointer;
+}
+.employee-card.selected{
+  outline: 4px solid royalblue;
+}

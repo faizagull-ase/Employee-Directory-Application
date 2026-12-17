@@ -3,6 +3,7 @@ import { Employee } from '../models/employee.model';
 import { Input , Output } from '@angular/core';
 import { NgClass} from '@angular/common';
 import { OnChanges,OnInit,OnDestroy,SimpleChanges } from '@angular/core';
+import { DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked } from '@angular/core';
 
 @Component({
   imports: [NgClass],
@@ -11,8 +12,10 @@ import { OnChanges,OnInit,OnDestroy,SimpleChanges } from '@angular/core';
   templateUrl: './employee-list-item.html',
   encapsulation:ViewEncapsulation.ShadowDom
 })
-export class EmployeeListItem implements OnChanges, OnInit ,OnDestroy {
+export class EmployeeListItem implements OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy {
   @Input({required:true, alias:'empData'}) employee!:Employee
+  @Input() selected?: boolean
+  @Output() selectedChange = new EventEmitter<boolean>()
   @Output() deleted = new EventEmitter<number>()
   @Output('StatusChange') toggled = new EventEmitter<number>()
   highlighted = false
@@ -27,6 +30,9 @@ export class EmployeeListItem implements OnChanges, OnInit ,OnDestroy {
       this.cdr.markForCheck()
     }, 1500)
   }
+  toggleSelect(){
+    this.selectedChange.emit(!this.selected)
+  }
   deleteEmployee(){
      this.deleted.emit(this.employee.ID)
   }
@@ -38,6 +44,21 @@ export class EmployeeListItem implements OnChanges, OnInit ,OnDestroy {
   }
   ngOnInit(){
     console.log(`[Oninit] : ${this.employee.Name}`)
+  }
+  ngDoCheck(){
+    console.log(`[DoCheck] : ${this.employee.Name}`)
+  }
+  ngAfterContentInit(){
+    console.log(`[AfterContentInit] : ${this.employee.Name}`)
+  }
+  ngAfterContentChecked(){
+    console.log(`[AfterContentChecked] : ${this.employee.Name}`)
+  }
+  ngAfterViewInit(){
+    console.log(`[AfterViewInit] : ${this.employee.Name}`)
+  }
+  ngAfterViewChecked(){
+    console.log(`[AfterViewChecked] : ${this.employee.Name}`)
   }
   ngOnDestroy(): void {
     console.log(`[Ondestroy]: ${this.employee.Name}`)

@@ -61,6 +61,11 @@ The employee card component (`EmployeeListItem`) logs `ngOnChanges`, `ngOnInit` 
 **Order of messages:** First `ngOnChanges` ran, then `ngOnInit` ran, for each card when the page loaded. Then when I hide the list with the Hide button, `ngOnDestroy` ran for each card.
 
 
+**Purpose of each hook:**
+- `ngOnChanges`: runs when an input value is set or changes, and tells us the old and new values.
+- `ngOnInit`: runs once after the first inputs are set, and is used for one-time setup.
+- `ngOnDestroy`: runs just before the component is removed, and is used for cleanup.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

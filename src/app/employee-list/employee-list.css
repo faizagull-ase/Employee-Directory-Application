@@ -68,3 +68,9 @@
   margin-left: 20px;
   background-color: rgb(159, 120, 195);
 }
+.selected-name{
+  margin-top: 45px;
+  margin-left: 20px;
+  line-height: 30px;
+  font-size: large;
+}

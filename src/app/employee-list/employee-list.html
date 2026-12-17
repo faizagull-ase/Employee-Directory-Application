@@ -21,12 +21,14 @@
   <div class="panel-header title">
     <h2>Employees</h2>
     <button (click)="ShowList=!ShowList" class="show-btn">{{ShowList?'Hide':'Show'}} List</button>
+    <span class="selected-name" *ngIf="selectedName">Selected: {{ selectedName }}</span>
   </div>
 
   <div class="panel-body employee-list" *ngIf="ShowList">
     <p *ngIf="filteredEmployee.length === 0">No employees found</p>
     <app-employee-list-item *ngFor="let emp of filteredEmployee" [empData]="emp" (deleted)="deleteEmployees($event)"
-      (StatusChange)="StatusChanging($event)"></app-employee-list-item>
+      (StatusChange)="StatusChanging($event)" [(selected)]="emp.selected"
+      (selectedChange)="onSelect(emp, $event)"></app-employee-list-item>
   </div>
   <span class="panel-footer">
     {{filteredEmployee.length}} Employees
