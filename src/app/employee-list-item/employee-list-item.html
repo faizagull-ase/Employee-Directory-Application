@@ -1,5 +1,5 @@
 
-  <div class="employee-card" [class.highlighted]="highlighted">
+  <div class="employee-card" [ngClass]="{ highlighted: highlighted === true }">
   <div class="card-header">
     <div class="employee-info">
       <h3>{{ employee.Name }}</h3>
@@ -24,4 +24,3 @@
     <button (click)="ToggleStatus()" class="toggle-button">Toggle</button>
   </div>
 </div>
-<h3>Hello</h3>

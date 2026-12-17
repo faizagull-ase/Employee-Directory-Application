@@ -2,6 +2,7 @@ import { Component, EventEmitter, output, ViewEncapsulation, ChangeDetectorRef }
 import { Employee } from '../models/employee.model';
 import { Input , Output } from '@angular/core';
 import { NgClass} from '@angular/common';
+import { OnChanges,OnInit,OnDestroy,SimpleChanges } from '@angular/core';
 
 @Component({
   imports: [NgClass],
@@ -10,7 +11,7 @@ import { NgClass} from '@angular/common';
   templateUrl: './employee-list-item.html',
   encapsulation:ViewEncapsulation.ShadowDom
 })
-export class EmployeeListItem {
+export class EmployeeListItem implements OnChanges, OnInit ,OnDestroy {
   @Input({required:true, alias:'empData'}) employee!:Employee
   @Output() deleted = new EventEmitter<number>()
   @Output('StatusChange') toggled = new EventEmitter<number>()
@@ -32,4 +33,13 @@ export class EmployeeListItem {
  ToggleStatus(){
     this.toggled.emit(this.employee.ID)
  }
+  ngOnChanges(changes:SimpleChanges){
+    console.log(`[OnChanges] : ${this.employee.Name}`,changes)
+  }
+  ngOnInit(){
+    console.log(`[Oninit] : ${this.employee.Name}`)
+  }
+  ngOnDestroy(): void {
+    console.log(`[Ondestroy]: ${this.employee.Name}`)
+  }
 }

@@ -54,6 +54,13 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Lifecycle hooks (Employee card)
+
+The employee card component (`EmployeeListItem`) logs `ngOnChanges`, `ngOnInit` and `ngOnDestroy` to the browser console, each with the employee's name.
+
+**Order of messages:** First `ngOnChanges` ran, then `ngOnInit` ran, for each card when the page loaded. Then when I hide the list with the Hide button, `ngOnDestroy` ran for each card.
+
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

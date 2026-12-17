@@ -28,3 +28,43 @@
   height:25px;
   width:200px
 }
+.clr-highlight{
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+.clr-button{
+  width: 100px;          
+  height: 30px;  
+  margin-left: 10px;
+ 
+  border-radius: 5px;
+  font-size: large;
+  cursor: pointer;
+  font-weight: 200px;
+    background-color: darkgrey;
+}
+.highlight-btn{
+  width: 100px;          
+  height: 30px;  
+  font-size: large; 
+ background-color: chartreuse;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 200px;
+}
+.title{
+  display: flex;
+  flex-direction: row;
+}
+.show-btn{
+  width: 100px;          
+  height: 30px;  
+  font-size: large; 
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: 200px;
+  margin-top: 45px;
+  margin-left: 20px;
+  background-color: rgb(159, 120, 195);
+}

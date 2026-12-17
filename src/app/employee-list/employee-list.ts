@@ -1,24 +1,27 @@
-import { Component, ChangeDetectionStrategy, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewChild, ElementRef, AfterViewInit, SimpleChanges } from '@angular/core';
 import { EMPLOYEES } from '../data/employee-data';
 import { NgFor, NgIf} from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Employee } from '../models/employee.model';
 import { EmployeeListItem } from '../employee-list-item/employee-list-item';
 import { EmployeeForm } from '../employee-form/employee-form';
+import { Panel } from '../panel/panel';
 
 @Component({
-  imports: [NgFor, NgIf, FormsModule, EmployeeListItem , EmployeeForm],
+  imports: [NgFor, NgIf, FormsModule, EmployeeListItem , EmployeeForm,Panel
+  ],
   changeDetection: ChangeDetectionStrategy.Default,
   selector: 'app-employee-list',
   styleUrl: './employee-list.css',
   templateUrl: './employee-list.html',
 })
-export class EmployeeList implements AfterViewInit {
+export class EmployeeList implements AfterViewInit{
   @ViewChild('searchBox') searchBox!: ElementRef<HTMLInputElement>
   @ViewChild(EmployeeListItem) firstCard?: EmployeeListItem
   searchText = ""
   selectedDept = ""
   selectedStatus = ""
+  ShowList = true
   employees: Employee[] = [...EMPLOYEES]
   filteredEmployee: Employee[] = [...this.employees]
 

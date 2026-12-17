@@ -1,23 +1,36 @@
 <div class="search-dropdown">
-<div class="Search-bar">
-  <p>Search : </p>
-  <input #searchBox type="text" [(ngModel)]="searchText" (input)="filteredEmployees()">
-  <button (click)="searchText = ''; filteredEmployees(); searchBox.focus()">Clear</button>
-  <button (click)="highlightFirst()">Highlight first</button>
-</div>
+  <div class="Search-bar">
+    <p>Search : </p>
+    <input #searchBox type="text" [(ngModel)]="searchText" (input)="filteredEmployees()">
+    <div class="clr-highlight">
+      <button (click)="searchText = ''; filteredEmployees(); searchBox.focus()" class="clr-button">Clear</button>
+      <button (click)="highlightFirst()" class="highlight-btn">Highlight</button>
+    </div>
 
-<select class="dropdown" [(ngModel)]="selectedDept" (change)="filteredEmployees()">
-  <option value="">All</option>
-  <option value="HR">HR</option>
-  <option value="QA">QA</option>
-  <option value="Engineering">Engineering</option>
-  <option value="Design">Design</option>
-</select>
-</div>
+  </div>
 
-<div class="employee-list">
-   <p *ngIf="filteredEmployee.length === 0">No employees found</p>
-  <app-employee-list-item *ngFor="let emp of filteredEmployee" [empData]="emp" (deleted)="deleteEmployees($event)" (StatusChange)="StatusChanging($event)"></app-employee-list-item>
+  <select class="dropdown" [(ngModel)]="selectedDept" (change)="filteredEmployees()">
+    <option value="">All</option>
+    <option value="HR">HR</option>
+    <option value="QA">QA</option>
+    <option value="Engineering">Engineering</option>
+    <option value="Design">Design</option>
+  </select>
 </div>
+<app-panel>
+  <div class="panel-header title">
+    <h2>Employees</h2>
+    <button (click)="ShowList=!ShowList" class="show-btn">{{ShowList?'Hide':'Show'}} List</button>
+  </div>
+
+  <div class="panel-body employee-list" *ngIf="ShowList">
+    <p *ngIf="filteredEmployee.length === 0">No employees found</p>
+    <app-employee-list-item *ngFor="let emp of filteredEmployee" [empData]="emp" (deleted)="deleteEmployees($event)"
+      (StatusChange)="StatusChanging($event)"></app-employee-list-item>
+  </div>
+  <span class="panel-footer">
+    {{filteredEmployee.length}} Employees
+  </span>
+</app-panel>
+
 <app-employee-form (saved)="addEmployee($event)"></app-employee-form>
-
