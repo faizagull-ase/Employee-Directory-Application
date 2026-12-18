@@ -21,7 +21,7 @@
   <div class="panel-header title">
     <h2>Employees</h2>
     <button (click)="ShowList=!ShowList" class="show-btn">{{ShowList?'Hide':'Show'}} List</button>
-    <span class="selected-name" *ngIf="selectedName">Selected: {{ selectedName }}</span>
+    <span class="selected-name" *ngIf="selectedName">{{ selectedName }}</span>
   </div>
 
   <div class="panel-body employee-list" *ngIf="ShowList">
@@ -36,3 +36,4 @@
 </app-panel>
 
 <app-employee-form (saved)="addEmployee($event)"></app-employee-form>
+<h3>Hello from h3</h3>

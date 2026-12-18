@@ -10,7 +10,7 @@ import { DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterVie
   selector: 'app-employee-list-item',
   styleUrl: './employee-list-item.css',
   templateUrl: './employee-list-item.html',
-  encapsulation:ViewEncapsulation.ShadowDom
+  encapsulation:ViewEncapsulation.None
 })
 export class EmployeeListItem implements OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy {
   @Input({required:true, alias:'empData'}) employee!:Employee

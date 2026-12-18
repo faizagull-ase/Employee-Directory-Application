@@ -20,7 +20,7 @@
     <p><strong>Email:</strong> {{ employee.email }}</p>
   </div>
   <div class="btns">
-    <button (click)="deleteEmployee(); $event.stopPropagation()" class="delete-button">Delete</button>
-    <button (click)="ToggleStatus(); $event.stopPropagation()" class="toggle-button">Toggle</button>
+    <button (click)="deleteEmployee()" class="delete-button">Delete</button>
+    <button (click)="ToggleStatus()" class="toggle-button">Toggle</button>
   </div>
 </div>
