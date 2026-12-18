@@ -1,0 +1,26 @@
+
+  <div class="employee-card" [ngClass]="{ highlighted: highlighted === true, selected: selected === true }" (click)="toggleSelect()">
+  <div class="card-header">
+    <div class="employee-info">
+      <h3>{{ employee.Name }}</h3>
+      <p>{{ employee.Designation }}</p>
+    </div>
+
+    <div [ngClass]="employee.Status === 'Active' ? 'active':'inactive' ">
+        {{employee.Status}}
+    </div>
+
+  </div>
+
+  <hr>
+
+  <div class="employee-details">
+    <p><strong>ID:</strong> {{ employee.ID }}</p>
+    <p><strong>Department:</strong> {{ employee.Department }}</p>
+    <p><strong>Email:</strong> {{ employee.email }}</p>
+  </div>
+  <div class="btns">
+    <button (click)="deleteEmployee()" class="delete-button">Delete</button>
+    <button (click)="ToggleStatus()" class="toggle-button">Toggle</button>
+  </div>
+</div>

@@ -54,6 +54,28 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Lifecycle hooks (Employee card)
+
+The employee card component (`EmployeeListItem`) logs `ngOnChanges`, `ngOnInit` and `ngOnDestroy` to the browser console, each with the employee's name.
+
+**Order of messages:** First `ngOnChanges` ran, then `ngOnInit` ran, for each card when the page loaded. Then when I hide the list with the Hide button, `ngOnDestroy` ran for each card.
+
+
+**Purpose of each hook:**
+- `ngOnChanges`: runs when an input value is set or changes, and tells us the old and new values.
+- `ngOnInit`: runs once after the first inputs are set, and is used for one-time setup.
+- `ngOnDestroy`: runs just before the component is removed, and is used for cleanup.
+
+## View encapsulation (Employee card)
+
+I set the card's `encapsulation` to each mode in turn and added `h3 { color: red; }` to the card's CSS.
+
+- **Emulated (Angular's default):** Only the h3 inside the card turned red. 
+- **None:** The style went into the `<head>` as a plain `h3 { color: red }`, with no attributes added. It turns every `h3` on the whole page red, not just the cards, so the style leaked out of the component.
+- **ShadowDom:** Only the card's h3 turned red.
+
+**Left on: Emulated.** The card's styles stay scoped to the card, so they don't leak out, and global styles (such as a shared `styles.css`) still apply inside it. It's Angular's default, works in every browser, and the card doesn't need the strict isolation of ShadowDom.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

@@ -1,0 +1,29 @@
+.panel {
+  margin: 10px;
+  border-radius: 10px;
+  background: #d0c3c3;
+  overflow: hidden;
+}
+
+.slot-header {
+  padding: 16px 20px;
+  text-align: center;
+  font-size: 1.6rem;
+  background: #617c96;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+.slot-body {
+  padding: 10px;
+}
+
+.slot-footer {
+   padding: 16px 20px;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #040404;
+  background: #748495;
+  border-top: 1px solid #d9d9d9;
+  display: block;
+}

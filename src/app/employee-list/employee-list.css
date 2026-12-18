@@ -13,39 +13,6 @@
   margin-left: 10px;
   height: 50px;
 }
-.employee-card {
-  background: rgb(187, 195, 177);
-  border-radius: 15px;
-  padding: 25px;
-  width:150px;
-  align-items: center;
-  justify-content: center;
-  font-size: larger;
-}
-.employee-info h3 {
-  margin: 0 0 5px;
-}
-
-.employee-info p {
-  margin: 10px;
-  color: #021c41;
-}
-
-.active, .inactive {
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 20px;
-  width: 65px;
-}
-.active {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.inactive {
-  background: #fee2e2;
-  color: #991b1b;
-}
 .Search-bar{
   display: flex;
   flex-direction: row;
@@ -61,15 +28,51 @@
   height:25px;
   width:200px
 }
-.employee-form{
-  margin-top: 20px;
+.clr-highlight{
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
 }
-.delete-button{
-  background-color: rgb(228, 51, 51);
-  padding: 25px 25px;
-  border-radius: 10px;
-  width: 60px;
-  height: 30px;
-  cursor:pointer;
-  font-size: medium
+.clr-button{
+  width: 100px;          
+  height: 30px;  
+  margin-left: 10px;
+ 
+  border-radius: 5px;
+  font-size: large;
+  cursor: pointer;
+  font-weight: 200px;
+    background-color: darkgrey;
+}
+.highlight-btn{
+  width: 100px;          
+  height: 30px;  
+  font-size: large; 
+ background-color: chartreuse;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 200px;
+}
+.title{
+  display: flex;
+  flex-direction: row;
+}
+.show-btn{
+  width: 100px;          
+  height: 30px;  
+  font-size: large; 
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: 200px;
+  margin-top: 45px;
+  margin-left: 20px;
+  background-color: rgb(159, 120, 195);
+}
+.selected-name{
+  margin-top: 30px;
+  margin-left: 20px;
+  line-height: 50px;
+  font-size: larger;
+  color: brown;
+  font-weight: bolder;
 }

@@ -1,0 +1,74 @@
+.employee-card {
+  background: rgb(187, 195, 177);
+  border-radius: 15px;
+  padding: 25px;
+  width:150px;
+  align-items: center;
+  justify-content: center;
+  font-size: larger;
+}
+.employee-info h3 {
+  margin: 0 0 5px;
+}
+
+.employee-info p {
+  margin: 10px;
+  color: #021c41;
+}
+
+.active, .inactive {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 20px;
+  width: 65px;
+}
+.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.delete-button{
+   background-color: rgb(229, 67, 43);
+  padding: 10px;
+  border-radius: 10px;
+  width: 100px;
+  height: 40px;
+  cursor:pointer;
+  font-size: larger
+}
+.toggle-button{
+  background-color: rgb(51, 228, 228);
+  padding: 10px;
+  border-radius: 10px;
+  width: 100px;
+  height: 40px;
+  cursor:pointer;
+  font-size: larger
+}
+.btns{
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+}
+.delete-button, .toggle-button{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+h3{
+    color: #991b1b;
+}
+.employee-card.highlighted{
+  outline: 4px solid orange;
+}
+.employee-card {
+  cursor: pointer;
+}
+.employee-card.selected{
+  outline: 4px solid royalblue;
+}

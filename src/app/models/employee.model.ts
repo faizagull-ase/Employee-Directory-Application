@@ -4,5 +4,7 @@ export interface Employee {
     email:string,
     Department:string,
     Designation:string,
-    Status:'Active'|'Inactive'
+    PhoneNo?:string,
+    Status:'Active'|'Inactive',
+    selected?:boolean
 }
