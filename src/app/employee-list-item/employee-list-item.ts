@@ -5,8 +5,10 @@ import { NgClass} from '@angular/common';
 import { OnChanges,OnInit,OnDestroy,SimpleChanges } from '@angular/core';
 import { DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked } from '@angular/core';
 import { AppHighlight } from '../Directives/app-highlight';
+import { Tip } from '../Directives/tip';
+
 @Component({
-  imports: [NgClass,AppHighlight],
+  imports: [NgClass,AppHighlight,Tip],
   selector: 'app-employee-list-item',
   styleUrl: './employee-list-item.css',
   templateUrl: './employee-list-item.html',
