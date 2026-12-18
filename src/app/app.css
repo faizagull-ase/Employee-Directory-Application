@@ -6,3 +6,22 @@
     display: block;
     min-height: 600px;
 }
+
+.nav-bar{
+    display: flex;
+    gap: 20px;
+    padding: 10px 20px;
+    background: #e5e7eb;
+}
+.nav-bar a{
+    text-decoration: none;
+    color: #374151;
+    font-size: larger;
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+.nav-bar a.active{
+    background: #1e40af;
+    color: white;
+    width: 100px;
+}

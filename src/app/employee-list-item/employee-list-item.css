@@ -72,3 +72,15 @@ h3{
 .employee-card.selected{
   outline: 4px solid royalblue;
 }
+
+.dept-badge{
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+}
+.dept-hr{ background: #fce7f3; color: #9d174d; }
+.dept-qa{ background: #fef3c7; color: #92400e; }
+.dept-eng{ background: #dbeafe; color: #1e40af; }
+.dept-other{ background: #e5e7eb; color: #374151; }

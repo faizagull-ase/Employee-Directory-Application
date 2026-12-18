@@ -1,0 +1,23 @@
+.detail{
+  margin: 20px;
+  padding: 20px;
+  background: rgb(187, 195, 177);
+  border-radius: 15px;
+  width: 300px;
+}
+
+.tabs{
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+.tabs a{
+  text-decoration: none;
+  color: #374151;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+.tabs a.active{
+  background: #1e40af;
+  color: white;
+}

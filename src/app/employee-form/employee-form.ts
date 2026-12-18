@@ -1,9 +1,11 @@
-import { Component, EventEmitter } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Employee } from '../models/employee.model';
-import { Output } from '@angular/core';
+import { EmployeeService } from '../Services/employee-service';
+import { Unless } from '../Directives/unless';
+import { ActivatedRoute, Router } from '@angular/router';
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, Unless],
   selector: 'app-employee-form',
   styleUrl: './employee-form.css',
   templateUrl: './employee-form.html',
@@ -16,7 +18,9 @@ export class EmployeeForm {
     Designation: "",
     Status: "Active" as 'Active' | 'Inactive'
   }
-  @Output() saved = new EventEmitter<Employee>()
+  svc = inject(EmployeeService)
+  private router = inject(Router)
+  private route = inject(ActivatedRoute)
 
   addingEmployees() {
     var newEmployee: Employee = {
@@ -27,7 +31,12 @@ export class EmployeeForm {
       Designation : this.emp.Designation,
       Status : this.emp.Status
     };
-    this.saved.emit(newEmployee);
+    this.svc.add(newEmployee);
     this.emp = { Name: "", email: "", Department: "", Designation: "", Status: "Active" };
+    this.router.navigate(['/employees']);                              
+  }
+
+  cancel() {
+    this.router.navigate(['../employees'], { relativeTo: this.route });
   }
 }

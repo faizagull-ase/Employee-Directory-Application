@@ -1,14 +1,15 @@
 import { Component, EventEmitter, output, ViewEncapsulation, ChangeDetectorRef } from '@angular/core';
 import { Employee } from '../models/employee.model';
 import { Input , Output } from '@angular/core';
-import { NgClass} from '@angular/common';
+import { NgClass, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { OnChanges,OnInit,OnDestroy,SimpleChanges } from '@angular/core';
 import { DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked } from '@angular/core';
 import { AppHighlight } from '../Directives/app-highlight';
 import { Tip } from '../Directives/tip';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [NgClass,AppHighlight,Tip],
+  imports: [NgClass,NgSwitch,NgSwitchCase,NgSwitchDefault,AppHighlight,Tip,RouterLink],
   selector: 'app-employee-list-item',
   styleUrl: './employee-list-item.css',
   templateUrl: './employee-list-item.html',
