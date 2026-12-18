@@ -21,6 +21,7 @@
   <div class="panel-header title">
     <h2>Employees</h2>
     <button (click)="ShowList=!ShowList" class="show-btn">{{ShowList?'Hide':'Show'}} List</button>
+    <button (click)="locked = !locked" class="show-btn">{{ locked ? 'Unlock' : 'Lock' }}</button>
     <span class="selected-name" *ngIf="selectedName">{{ selectedName }}</span>
   </div>
 
@@ -35,5 +36,6 @@
   </span>
 </app-panel>
 
-<app-employee-form (saved)="addEmployee($event)"></app-employee-form>
+<p class="locked-msg" *appUnless="!locked">List is locked</p>
+<app-employee-form *appUnless="locked" (saved)="addEmployee($event)"></app-employee-form>
 <h3>Hello from h3</h3>

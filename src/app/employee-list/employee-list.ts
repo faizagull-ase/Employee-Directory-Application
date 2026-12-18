@@ -6,9 +6,9 @@ import { Employee } from '../models/employee.model';
 import { EmployeeListItem } from '../employee-list-item/employee-list-item';
 import { EmployeeForm } from '../employee-form/employee-form';
 import { Panel } from '../panel/panel';
-
+import { Unless } from '../Directives/unless';
 @Component({
-  imports: [NgFor, NgIf, FormsModule, EmployeeListItem , EmployeeForm,Panel
+  imports: [NgFor, NgIf, FormsModule, EmployeeListItem , EmployeeForm,Panel,Unless
   ],
   changeDetection: ChangeDetectionStrategy.Default,
   selector: 'app-employee-list',
@@ -24,6 +24,8 @@ export class EmployeeList implements AfterViewInit{
   ShowList = true
   employees: Employee[] = [...EMPLOYEES]
   filteredEmployee: Employee[] = [...this.employees]
+  locked = true;
+
 
   ngAfterViewInit() {
     this.searchBox.nativeElement.focus()

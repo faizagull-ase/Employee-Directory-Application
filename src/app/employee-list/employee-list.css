@@ -76,3 +76,15 @@
   color: brown;
   font-weight: bolder;
 }
+
+.locked-msg{
+  background: #fdecea;
+  color: #b71c1c;
+  border: 2px solid #b71c1c;
+  border-radius: 12px;
+  padding: 12px 20px;
+  margin: 20px;
+  text-align: center;
+  font-size: larger;
+  font-weight: bold;
+}
