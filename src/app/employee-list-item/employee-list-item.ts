@@ -4,9 +4,9 @@ import { Input , Output } from '@angular/core';
 import { NgClass} from '@angular/common';
 import { OnChanges,OnInit,OnDestroy,SimpleChanges } from '@angular/core';
 import { DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked } from '@angular/core';
-
+import { AppHighlight } from '../Directives/app-highlight';
 @Component({
-  imports: [NgClass],
+  imports: [NgClass,AppHighlight],
   selector: 'app-employee-list-item',
   styleUrl: './employee-list-item.css',
   templateUrl: './employee-list-item.html',
@@ -19,6 +19,7 @@ export class EmployeeListItem implements OnChanges, OnInit, DoCheck, AfterConten
   @Output() deleted = new EventEmitter<number>()
   @Output('StatusChange') toggled = new EventEmitter<number>()
   highlighted = false
+  HoveredColor:string = 'pink'
 
   constructor(private cdr: ChangeDetectorRef) {}
 
