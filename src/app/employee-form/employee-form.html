@@ -1,4 +1,6 @@
-<form (ngSubmit)="addingEmployees()">
+<button (click)="svc.locked = !svc.locked" class="show-btn">{{ svc.locked ? 'Unlock' : 'Lock' }}</button>
+<p class="locked-msg" *appUnless="!svc.locked">Employee Creation is locked</p>
+<form *appUnless="svc.locked" (ngSubmit)="addingEmployees()">
   <label for="name">Name</label>
   <input type="text" id="name" name="name" [(ngModel)]="emp.Name">
   <label for="email">Email</label>
@@ -13,4 +15,5 @@
     <option value="Inactive">Inactive</option>
   </select>
   <button type="submit">Add Employee</button>
+  <button type="button" (click)="cancel()">Cancel</button>
 </form>

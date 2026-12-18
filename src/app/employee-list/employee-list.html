@@ -1,15 +1,15 @@
 <div class="search-dropdown">
   <div class="Search-bar">
     <p>Search : </p>
-    <input #searchBox type="text" [(ngModel)]="searchText" (input)="filteredEmployees()">
+    <input #searchBox type="text" [ngModel]="searchText" (ngModelChange)="onSearch($event)">
     <div class="clr-highlight">
-      <button (click)="searchText = ''; filteredEmployees(); searchBox.focus()" class="clr-button">Clear</button>
+      <button (click)="clearSearch()" class="clr-button">Clear</button>
       <button (click)="highlightFirst()" class="highlight-btn">Highlight</button>
     </div>
 
   </div>
 
-  <select class="dropdown" [(ngModel)]="selectedDept" (change)="filteredEmployees()">
+  <select class="dropdown" [ngModel]="selectedDept" (ngModelChange)="onDept($event)">
     <option value="">All</option>
     <option value="HR">HR</option>
     <option value="QA">QA</option>
@@ -19,7 +19,7 @@
 </div>
 <app-panel>
   <div class="panel-header title">
-    <h2>Employees</h2>
+    <h2>{{ title }}</h2>
     <button (click)="ShowList=!ShowList" class="show-btn">{{ShowList?'Hide':'Show'}} List</button>
     <span class="selected-name" *ngIf="selectedName">{{ selectedName }}</span>
   </div>
@@ -35,5 +35,3 @@
   </span>
 </app-panel>
 
-<app-employee-form (saved)="addEmployee($event)"></app-employee-form>
-<h3>Hello from h3</h3>

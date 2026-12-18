@@ -1,0 +1,12 @@
+<div *ngIf="employee">
+  <p><strong>Department:</strong> {{ employee.Department }}</p>
+  <p><strong>Status:</strong> {{ employee.Status }}</p>
+  <a [routerLink]="[]" fragment="contact">Jump to contact</a>
+
+  <div style="height: 1000px"></div>
+
+  <section id="contact">
+    <h3>Contact</h3>
+    <p><strong>Email:</strong> {{ employee.email }}</p>
+  </section>
+</div>

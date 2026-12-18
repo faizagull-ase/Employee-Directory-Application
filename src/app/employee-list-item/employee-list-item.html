@@ -1,5 +1,5 @@
 
-  <div class="employee-card" [ngClass]="{ highlighted: highlighted === true, selected: selected === true }" (click)="toggleSelect()">
+  <div class="employee-card" [appHighlight]="HoveredColor" appTip [tipText]="employee.email" [ngClass]="{ highlighted: highlighted === true, selected: selected === true }" (click)="toggleSelect()">
   <div class="card-header">
     <div class="employee-info">
       <h3>{{ employee.Name }}</h3>
@@ -17,10 +17,17 @@
   <div class="employee-details">
     <p><strong>ID:</strong> {{ employee.ID }}</p>
     <p><strong>Department:</strong> {{ employee.Department }}</p>
+    <div [ngSwitch]="employee.Department">
+      <span *ngSwitchCase="'HR'" class="dept-badge dept-hr">HR</span>
+      <span *ngSwitchCase="'QA'" class="dept-badge dept-qa">QA</span>
+      <span *ngSwitchCase="'Engineering'" class="dept-badge dept-eng">Engineering</span>
+      <span *ngSwitchDefault class="dept-badge dept-other">Other</span>
+    </div>
     <p><strong>Email:</strong> {{ employee.email }}</p>
   </div>
   <div class="btns">
     <button (click)="deleteEmployee()" class="delete-button">Delete</button>
     <button (click)="ToggleStatus()" class="toggle-button">Toggle</button>
+    <a [routerLink]="['/employees', employee.ID]" (click)="$event.stopPropagation()" class="details-link">Details</a>
   </div>
 </div>

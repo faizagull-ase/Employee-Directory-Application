@@ -1,3 +1,10 @@
 <app-header></app-header>
-<app-employee-list class="employee-list"></app-employee-list>
-<h3>Hello from app</h3>
+
+<nav class="nav-bar">
+  <a routerLink="/employees" routerLinkActive="active">Employees</a>
+  <a *ngIf="BtnCount < 5" routerLink="/add" routerLinkActive="active">Add</a>
+  <a routerLink="/about" routerLinkActive="active">About</a>
+  <button type="button" (click)="svc.isAdmin = !svc.isAdmin">{{ svc.isAdmin ? 'Admin' : 'User' }}</button>
+</nav>
+
+<router-outlet />

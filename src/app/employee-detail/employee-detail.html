@@ -1,0 +1,11 @@
+<div class="detail" *ngIf="employee">
+  <h2>{{ employee.Name }}</h2>
+  <p>{{ employee.Designation }}</p>
+
+  <nav class="tabs">
+    <a routerLink="overview" routerLinkActive="active">Overview</a>
+    <a routerLink="activity" routerLinkActive="active">Activity</a>
+  </nav>
+
+  <router-outlet />
+</div>
