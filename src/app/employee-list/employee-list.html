@@ -17,21 +17,24 @@
     <option value="Design">Design</option>
   </select>
 </div>
+<div class="list-layout">
 <app-panel>
   <div class="panel-header title">
     <h2>{{ title }}</h2>
-    <button (click)="ShowList=!ShowList" class="show-btn">{{ShowList?'Hide':'Show'}} List</button>
+    <button (click)="showList=!showList" class="show-btn">{{showList?'Hide':'Show'}} List</button>
     <span class="selected-name" *ngIf="selectedName">{{ selectedName }}</span>
   </div>
 
-  <div class="panel-body employee-list" *ngIf="ShowList">
-    <p *ngIf="filteredEmployee.length === 0">No employees found</p>
-    <app-employee-list-item *ngFor="let emp of filteredEmployee" [empData]="emp" (deleted)="deleteEmployees($event)"
-      (StatusChange)="StatusChanging($event)" [(selected)]="emp.selected"
+  <div class="panel-body employee-list" *ngIf="showList">
+    <p *ngIf="filteredEmployees.length === 0">No employees found</p>
+    <app-employee-list-item *ngFor="let emp of filteredEmployees" [empData]="emp" (deleted)="deleteEmployee($event)"
+      (StatusChange)="changeStatus($event)" [(selected)]="emp.selected"
       (selectedChange)="onSelect(emp, $event)"></app-employee-list-item>
   </div>
   <span class="panel-footer">
-    {{filteredEmployee.length}} Employees
+    {{filteredEmployees.length}} Employees
   </span>
 </app-panel>
+<app-side-panel *ngIf="showPanel"></app-side-panel>
+</div>
 

@@ -67,3 +67,12 @@
   font-weight: bolder;
 }
 
+
+.list-layout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.list-layout app-panel {
+  flex: 1;
+}

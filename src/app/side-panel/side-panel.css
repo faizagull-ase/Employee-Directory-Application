@@ -1,0 +1,10 @@
+.side-panel {
+  width: 260px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fafafa;
+}
+.side-panel h3 {
+  margin-top: 0;
+}

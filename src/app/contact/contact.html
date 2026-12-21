@@ -1,0 +1,50 @@
+<h2>Contact</h2>
+
+<form #f="ngForm" (ngSubmit)="onSubmit(f)">
+  <label for="c-name">Name</label>
+  <input id="c-name" name="name" ngModel required minlength="3" #name="ngModel">
+  <div class="errors" *ngIf="name.invalid && name.touched">
+    <small *ngIf="name.errors?.['required']">Name is required</small>
+    <small *ngIf="name.errors?.['minlength']">At least 3 characters</small>
+  </div>
+
+  <label for="c-email">Email</label>
+  <input id="c-email" name="email" ngModel required email #email="ngModel">
+  <div class="errors" *ngIf="email.invalid && email.touched">
+    <small *ngIf="email.errors?.['required']">Email is required</small>
+    <small *ngIf="email.errors?.['email']">Enter a valid email address</small>
+  </div>
+
+  <fieldset>
+    <legend>Preferred contact method</legend>
+    <label *ngFor="let m of contactMethods">
+      <input type="radio" name="method" [value]="m" ngModel required #method="ngModel"> {{ m }}
+    </label>
+  </fieldset>
+
+  <label>
+    <input type="checkbox" name="subscribe" ngModel> Subscribe to updates
+  </label>
+
+  <fieldset ngModelGroup="address" #address="ngModelGroup">
+    <legend>Address</legend>
+    <input name="street" ngModel required placeholder="Street" #street="ngModel">
+    <small class="errors" *ngIf="street.invalid && street.touched">Street is required</small>
+    <input name="city" ngModel required placeholder="City" #city="ngModel">
+    <small class="errors" *ngIf="city.invalid && city.touched">City is required</small>
+    <input name="zip" ngModel pattern="[0-9]{5}" placeholder="ZIP (5 digits)" #zip="ngModel">
+    <small class="errors" *ngIf="zip.invalid && zip.touched">ZIP must be 5 digits</small>
+    <small>Address group valid: {{ address.valid }}</small>
+  </fieldset>
+
+  <div class="buttons">
+    <button type="submit" [disabled]="f.invalid">Submit</button>
+    <button type="button" (click)="reset(f)">reset()</button>
+    <button type="button" (click)="fillAll(f)">setValue</button>
+    <button type="button" (click)="fillSome(f)">patchValue</button>
+  </div>
+</form>
+
+<p class="state">valid: {{ f.valid }} | touched: {{ f.touched }} | dirty: {{ f.dirty }}</p>
+<pre>{{ f.value | json }}</pre>
+<pre *ngIf="submitted">Submitted: {{ submitted | json }}</pre>

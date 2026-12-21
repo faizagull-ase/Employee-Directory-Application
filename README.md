@@ -89,3 +89,11 @@ npm run api
 ```
 
 Then run the app with `ng serve`. Login with any email and password `password123`.
+
+## Notes for review
+
+### Task 2: error vs complete
+`error` ends the stream with a failure and `complete` ends it successfully. Each can fire only once and either one is final, so an observable cannot emit after either. With `catchError` returning `of(fallback)`, the failed stream is replaced by a new one, so the subscriber gets the fallback and then `complete`.
+
+### Task 5: BehaviorSubject for selection, Subject for toasts
+Selection is state: someone who subscribes later (a side panel opened after a card was clicked) still needs the current value, and a `BehaviorSubject` always holds one and replays it immediately. A toast is an event at one moment: a plain `Subject` delivers it only to current subscribers, so "Employee deleted" is not shown again to a component created later.

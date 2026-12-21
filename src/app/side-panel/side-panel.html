@@ -1,0 +1,16 @@
+<aside class="side-panel">
+  <h3>Selected employee</h3>
+
+  <div *ngIf="employee; else none">
+    <h4>{{ employee.Name }}</h4>
+    <p>{{ employee.Designation }}</p>
+    <p><strong>ID:</strong> {{ employee.ID }}</p>
+    <p><strong>Department:</strong> {{ employee.Department }}</p>
+    <p><strong>Email:</strong> {{ employee.email }}</p>
+    <p><strong>Status:</strong> {{ employee.Status }}</p>
+  </div>
+
+  <ng-template #none>
+    <p>Nothing selected</p>
+  </ng-template>
+</aside>

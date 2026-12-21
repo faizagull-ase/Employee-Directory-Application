@@ -1,9 +1,22 @@
 {
   "employees": [
-    { "id": 1, "name": "faiza", "email": "faiza@technosoft.com", "department": "HR", "designation": "Teacher", "status": "active", "joinedOn": "2023-03-15" },
-    { "id": 2, "name": "Ali", "email": "ali@technosoft.com", "department": "Engineering", "designation": "Developer", "status": "active", "joinedOn": "2022-07-01" },
-    { "id": 3, "name": "Ahmad", "email": "ahmad@technosoft.com", "department": "Design", "designation": "Designer", "status": "inactive", "joinedOn": "2021-11-20" },
-    { "id": 4, "name": "zeeshan", "email": "zeeshan@technosoft.com", "department": "QA", "designation": "QA Engineer", "status": "active", "joinedOn": "2024-01-08" },
-    { "id": 5, "name": "sara", "email": "sara@technosoft.com", "department": "QA", "designation": "SDET", "status": "active", "joinedOn": "2024-05-12" }
+    {
+      "id": 3,
+      "name": "Ahmad",
+      "email": "Ahmad@technosoft.com",
+      "department": "Design",
+      "designation": "Teacher3",
+      "status": "active",
+      "joinedOn": "2021-11-20"
+    },
+    {
+      "id": 4,
+      "name": "zeeshan",
+      "email": "zeeshan@technosoft.com",
+      "department": "QA",
+      "designation": "Teacher4",
+      "status": "active",
+      "joinedOn": "2024-01-08"
+    }
   ]
 }

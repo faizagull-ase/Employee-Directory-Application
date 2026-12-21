@@ -37,3 +37,19 @@ button{
   background-color: rgb(188, 165, 209);
   text-align: center;
 }
+.errors small, small.errors {
+  color: #b71c1c;
+}
+.pending {
+  color: #555;
+}
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.skill-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}

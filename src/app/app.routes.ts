@@ -8,6 +8,8 @@ import { adminGuard } from './guards/admin.guard';
 import { employeeResolver } from './guards/employee.resolver';
 import { About } from './about/about';
 import { NotFound } from './not-found/not-found';
+import { RxjsLab } from './rxjs-lab/rxjs-lab';
+import { Contact } from './contact/contact';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'employees', pathMatch: 'full' },
@@ -24,5 +26,9 @@ export const routes: Routes = [
   },
   { path: 'add', component: EmployeeForm, canActivate: [adminGuard] },
   { path: 'about', component: About },
+  { path: 'contact', component: Contact },
+  {path:'rxjs-lab',component:RxjsLab
+  },
   { path: '**', component: NotFound },
+
 ];

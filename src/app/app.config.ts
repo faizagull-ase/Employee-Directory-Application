@@ -6,8 +6,10 @@ import {
   provideRouter,
   withInMemoryScrolling
 } from '@angular/router';
-
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { routes } from './app.routes';
+import { requestInterceptor } from './interceptors/request';
+import { loggingInterceptor } from './interceptors/logging';
 
 export const appConfig: ApplicationConfig = {
 
@@ -20,7 +22,8 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled'
       })
 
-    )
+    ),
+    provideHttpClient(withInterceptors([requestInterceptor, loggingInterceptor]))
 
   ]
 

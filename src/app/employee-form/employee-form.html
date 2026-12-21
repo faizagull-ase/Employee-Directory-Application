@@ -1,19 +1,54 @@
 <button (click)="svc.locked = !svc.locked" class="show-btn">{{ svc.locked ? 'Unlock' : 'Lock' }}</button>
 <p class="locked-msg" *appUnless="!svc.locked">Employee Creation is locked</p>
-<form *appUnless="svc.locked" (ngSubmit)="addingEmployees()">
+<form *appUnless="svc.locked" [formGroup]="form" (ngSubmit)="addingEmployees()">
   <label for="name">Name</label>
-  <input type="text" id="name" name="name" [(ngModel)]="emp.Name">
+  <input type="text" id="name" formControlName="name">
+  <div class="errors" *ngIf="name.invalid && name.touched">
+    <small *ngIf="name.errors?.['required']">Name is required</small>
+    <small *ngIf="name.errors?.['minlength']">At least {{ name.errors?.['minlength'].requiredLength }} characters</small>
+    <small *ngIf="name.errors?.['hasDigits']">Name must not contain digits</small>
+  </div>
+
   <label for="email">Email</label>
-  <input type="email" id="email" name="email" [(ngModel)]="emp.email">
+  <input type="text" id="email" formControlName="email">
+  <small class="pending" *ngIf="email.pending">Checking...</small>
+  <div class="errors" *ngIf="email.invalid && email.touched">
+    <small *ngIf="email.errors?.['required']">Email is required</small>
+    <small *ngIf="email.errors?.['email']">Enter a valid email address</small>
+    <small *ngIf="email.errors?.['wrongDomain']">Email must end with {{ email.errors?.['wrongDomain'].required }}</small>
+    <small *ngIf="email.errors?.['emailTaken']">This email already exists</small>
+  </div>
+
   <label for="Department">Department</label>
-  <input type="text" id="Department" name="Department" [(ngModel)]="emp.Department">
+  <input type="text" id="Department" formControlName="department">
+  <div class="errors" *ngIf="department.invalid && department.touched">
+    <small *ngIf="department.errors?.['pattern']">Letters and spaces only</small>
+  </div>
+
   <label for="Designation">Designation</label>
-  <input type="text" id="Designation" name="Designation" [(ngModel)]="emp.Designation">
+  <input type="text" id="Designation" formControlName="designation">
+  <div class="errors" *ngIf="form.errors?.['designationRequired'] && (designation.touched || department.touched)">
+    <small>Designation is required when a department is entered</small>
+  </div>
+
   <label for="Status">Status</label>
-  <select id="Status" name="Status" [(ngModel)]="emp.Status">
+  <select id="Status" formControlName="status">
     <option value="Active">Active</option>
     <option value="Inactive">Inactive</option>
   </select>
-  <button type="submit">Add Employee</button>
+
+  <fieldset formArrayName="skills">
+    <legend>Skills</legend>
+    <div class="skill-row" *ngFor="let skill of skills.controls; let i = index">
+      <input type="text" [formControlName]="i" placeholder="Skill {{ i + 1 }}">
+      <button type="button" (click)="removeSkill(i)">Remove</button>
+      <small class="errors" *ngIf="skill.invalid && skill.touched">Skill is required</small>
+    </div>
+    <button type="button" (click)="addSkill()">Add skill</button>
+  </fieldset>
+
+  <button type="submit" [disabled]="form.invalid || form.pending">Add Employee</button>
   <button type="button" (click)="cancel()">Cancel</button>
 </form>
+
+<pre *ngIf="submitted">{{ submitted | json }}</pre>

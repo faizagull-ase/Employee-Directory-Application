@@ -26,7 +26,7 @@
     <p><strong>Email:</strong> {{ employee.email }}</p>
   </div>
   <div class="btns">
-    <button (click)="deleteEmployee()" class="delete-button">Delete</button>
+    <button (click)="deleteEmployee(); $event.stopPropagation()" class="delete-button">Delete</button>
     <button (click)="ToggleStatus()" class="toggle-button">Toggle</button>
     <a [routerLink]="['/employees', employee.ID]" (click)="$event.stopPropagation()" class="details-link">Details</a>
   </div>

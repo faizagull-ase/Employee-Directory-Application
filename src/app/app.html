@@ -4,7 +4,10 @@
   <a routerLink="/employees" routerLinkActive="active">Employees</a>
   <a *ngIf="BtnCount < 5" routerLink="/add" routerLinkActive="active">Add</a>
   <a routerLink="/about" routerLinkActive="active">About</a>
+  <a routerLink="/contact" routerLinkActive="active">Contact</a>
+  <a routerLink="/rxjs-lab"  routerLinkActive="active">rxjs-lab</a>
   <button type="button" (click)="svc.isAdmin = !svc.isAdmin">{{ svc.isAdmin ? 'Admin' : 'User' }}</button>
 </nav>
 
 <router-outlet />
+<app-toast></app-toast>

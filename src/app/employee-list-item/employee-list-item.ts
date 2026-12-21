@@ -44,27 +44,19 @@ export class EmployeeListItem implements OnChanges, OnInit, DoCheck, AfterConten
     this.toggled.emit(this.employee.ID)
  }
   ngOnChanges(changes:SimpleChanges){
-    console.log(`[OnChanges] : ${this.employee.Name}`,changes)
   }
   ngOnInit(){
-    console.log(`[Oninit] : ${this.employee.Name}`)
   }
   ngDoCheck(){
-    console.log(`[DoCheck] : ${this.employee.Name}`)
   }
   ngAfterContentInit(){
-    console.log(`[AfterContentInit] : ${this.employee.Name}`)
   }
   ngAfterContentChecked(){
-    console.log(`[AfterContentChecked] : ${this.employee.Name}`)
   }
   ngAfterViewInit(){
-    console.log(`[AfterViewInit] : ${this.employee.Name}`)
   }
   ngAfterViewChecked(){
-    console.log(`[AfterViewChecked] : ${this.employee.Name}`)
   }
   ngOnDestroy(): void {
-    console.log(`[Ondestroy]: ${this.employee.Name}`)
   }
 }
