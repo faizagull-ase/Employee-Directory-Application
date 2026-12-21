@@ -1,14 +1,13 @@
 const jsonServer = require('json-server');
 const server = jsonServer.create();
-const router = jsonServer.router('db.json');   // used only to read and write db.json
-const middlewares = jsonServer.defaults();     // CORS, request logging, no-cache
+const router = jsonServer.router('db.json');
+const middlewares = jsonServer.defaults();
 
 server.use(middlewares);
 server.use(jsonServer.bodyParser);
 
 const employees = () => router.db.get('employees');
 
-// GET /employees : the whole list, or filtered with ?department=QA and/or ?email=a@b.com
 server.get('/employees', (req, res) => {
   let list = employees().value();
   if (req.query.department) {
@@ -20,7 +19,6 @@ server.get('/employees', (req, res) => {
   res.json(list);
 });
 
-// GET /employees/:id : one employee, or 404
 server.get('/employees/:id', (req, res) => {
   const employee = employees().find({ id: Number(req.params.id) }).value();
   if (!employee) {
@@ -29,7 +27,6 @@ server.get('/employees/:id', (req, res) => {
   res.json(employee);
 });
 
-// DELETE /employees/:id : remove it from db.json, or 404
 server.delete('/employees/:id', (req, res) => {
   const id = Number(req.params.id);
   if (!employees().find({ id }).value()) {
@@ -39,7 +36,6 @@ server.delete('/employees/:id', (req, res) => {
   res.status(204).end();
 });
 
-// Fake login: any email with password "password123" succeeds and gets a fake JWT.
 server.post('/login', (req, res) => {
   const { email, password } = req.body || {};
   if (email && password === 'password123') {

@@ -75,7 +75,6 @@ export class EmployeeService {
     )
   }
 
-  // GET /employees?email=...  (used by the async email validator)
   emailExists(email: string): Observable<boolean> {
     const params = new HttpParams().set('email', email);
     return this.httpService.get<any[]>(this.url, { params }).pipe(

@@ -12,10 +12,6 @@ export class EmployeeDetail implements OnInit {
   private route = inject(ActivatedRoute)
   employee?: Employee | undefined
 
-  // ngOnInit() {
-  //   const id = Number(this.route.snapshot.paramMap.get('id'))
-  //   this.employee = this.svc.getByID(id)
-  // }
 
   ngOnInit() {
     this.route.data.subscribe(data => {

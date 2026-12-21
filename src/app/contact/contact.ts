@@ -16,7 +16,6 @@ export class Contact {
     this.submitted = f.value;
   }
 
-  // setValue needs EVERY control of the form, including the whole address group
   fillAll(f: NgForm) {
     f.setValue({
       name: 'Sample Person',
@@ -27,7 +26,6 @@ export class Contact {
     });
   }
 
-  // patchValue fills only the controls it is given and leaves the rest alone
   fillSome(f: NgForm) {
     f.form.patchValue({ name: 'Sample Person', address: { city: 'Sampletown' } });
   }

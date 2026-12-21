@@ -14,7 +14,6 @@ export class Overview implements OnInit {
   employee?: Employee
 
   ngOnInit() {
-    // the parent route's resolver already fetched the employee, so reuse it
     this.route.parent?.data.subscribe(data => {
       this.employee = data['employee']
     })

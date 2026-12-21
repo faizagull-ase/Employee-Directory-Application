@@ -17,10 +17,9 @@ export class Toast implements OnInit, OnDestroy {
   private timer?: ReturnType<typeof setTimeout>
 
   ngOnInit() {
-    // plain Subject: only toasts sent while this is subscribed are shown, nothing is replayed
     this.sub = this.selection.toast$.subscribe(msg => {
       this.message = msg
-      this.cdr.markForCheck()          // tell Angular to redraw (the app runs without zone.js)
+      this.cdr.markForCheck()
       clearTimeout(this.timer)
       this.timer = setTimeout(() => {
         this.message = ''

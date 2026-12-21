@@ -131,7 +131,7 @@ export class EmployeeList implements OnInit, AfterViewInit, OnDestroy {
     this.employees.forEach(e => e.selected = false)
     emp.selected = value
     this.selection.select(value ? emp : null);
-    this.showPanel = value   // the side panel opens when a card is selected
+    this.showPanel = value
   }
   get selectedName() {
     return this.employees.find(e => e.selected)?.Name

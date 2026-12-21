@@ -27,30 +27,27 @@ export class EmployeeForm {
   private cdr = inject(ChangeDetectorRef)
   private destroyRef = inject(DestroyRef)
 
-  submitted: unknown = null   // the payload of the last submit, shown under the form
+  submitted: unknown = null
 
-  // Task 13: a FormArray of skill controls, each with its own required validator
   skills = this.fb.array<FormControl<string>>([])
 
-  // Task 10: FormBuilder, FormGroup, FormControl and the built-in validators
   form: FormGroup = this.fb.group(
     {
       name: ['', [Validators.required, Validators.minLength(3), noDigitsValidator]],
       email: [
         '',
         [Validators.required, Validators.email, companyEmailValidator],
-        [emailTakenValidator(this.svc)],   // Task 12: async validator
+        [emailTakenValidator(this.svc)],
       ],
       department: ['', [Validators.pattern(/^[A-Za-z ]*$/)]],
       designation: [''],
       status: ['Active', Validators.required],
       skills: this.skills,
     },
-    { validators: designationRequiredValidator }   // Task 11: cross-field validator
+    { validators: designationRequiredValidator }
   )
 
   constructor() {
-    // the app runs without zone.js: redraw when the async validator finishes ("Checking..." -> result)
     this.form.statusChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.cdr.markForCheck())
@@ -61,7 +58,6 @@ export class EmployeeForm {
   get department() { return this.form.get('department')! }
   get designation() { return this.form.get('designation')! }
 
-  // Task 13
   addSkill() {
     this.skills.push(this.fb.nonNullable.control('', Validators.required))
   }
@@ -79,7 +75,7 @@ export class EmployeeForm {
       Department: value.department,
       Designation: value.designation,
       Status: value.status,
-      skills: value.skills,   // an array of strings
+      skills: value.skills,
     };
     this.submitted = newEmployee
     console.log('Submitting employee:', newEmployee)
