@@ -79,3 +79,13 @@ I set the card's `encapsulation` to each mode in turn and added `h3 { color: red
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Mock API
+
+Start the mock API (json-server + fake `POST /login`) on port 3000 with one command:
+
+```bash
+npm run api
+```
+
+Then run the app with `ng serve`. Login with any email and password `password123`.
